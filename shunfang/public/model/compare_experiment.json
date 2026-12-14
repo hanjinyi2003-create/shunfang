@@ -1,0 +1,396 @@
+{
+  "split": "Mishra deduped, 60/20/20, seed 42. Thresholds from validation recall with calibration smishing FPR <= 1%.",
+  "disguise": "Interior a/e/i/o/s inside a letter word become 4/3/1/0/5. Restoration maps those digits back only when a letter sits on both sides.",
+  "testSupport": {
+    "ham": 967,
+    "spam": 87,
+    "smishing": 106
+  },
+  "models": [
+    {
+      "id": "word_lr",
+      "title": "Word counts + logistic regression",
+      "threshold": {
+        "smishing": 0.22000000000000003,
+        "spam": 0.4
+      },
+      "test": {
+        "hamRecall": 0.9937952430196484,
+        "hamSupport": 967,
+        "spamRecall": 0.6551724137931034,
+        "spamSupport": 87,
+        "smishingRecall": 0.9339622641509434,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.792,
+        "macroF1": 0.8664663077414755,
+        "hamAsSmishing": 0.005170630816959669,
+        "hamAsAlert": 0.0062047569803516025
+      },
+      "valSmishingRecall": 0.9339622641509434,
+      "nus9000": {
+        "asSmishing": 0.007,
+        "asSpam": 0.005,
+        "asAlert": 0.012,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.8584905660377359
+    },
+    {
+      "id": "complement_nb",
+      "title": "Word counts + complement naive Bayes",
+      "threshold": {
+        "smishing": 0.36000000000000004,
+        "spam": 0.375
+      },
+      "test": {
+        "hamRecall": 0.9855222337125129,
+        "hamSupport": 967,
+        "spamRecall": 0.5517241379310345,
+        "spamSupport": 87,
+        "smishingRecall": 0.9150943396226415,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.7461538461538462,
+        "macroF1": 0.8210187589917902,
+        "hamAsSmishing": 0.009307135470527405,
+        "hamAsAlert": 0.014477766287487074
+      },
+      "valSmishingRecall": 0.9339622641509434,
+      "nus9000": {
+        "asSmishing": 0.008222222222222223,
+        "asSpam": 0.008222222222222223,
+        "asAlert": 0.016444444444444446,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.8207547169811321
+    },
+    {
+      "id": "multinomial_nb",
+      "title": "Word counts + multinomial naive Bayes",
+      "threshold": {
+        "smishing": 0.22000000000000003,
+        "spam": 0.45000000000000007
+      },
+      "test": {
+        "hamRecall": 0.9989658738366081,
+        "hamSupport": 967,
+        "spamRecall": 0.4482758620689655,
+        "spamSupport": 87,
+        "smishingRecall": 0.9056603773584906,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.8495575221238938,
+        "macroF1": 0.8189751395230846,
+        "hamAsSmishing": 0.001034126163391934,
+        "hamAsAlert": 0.001034126163391934
+      },
+      "valSmishingRecall": 0.9056603773584906,
+      "nus9000": {
+        "asSmishing": 0.003111111111111111,
+        "asSpam": 0.0,
+        "asAlert": 0.003111111111111111,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.7547169811320755
+    },
+    {
+      "id": "sgd_log",
+      "title": "Word counts + linear SGD",
+      "threshold": {
+        "smishing": 0.18,
+        "spam": 0.55
+      },
+      "test": {
+        "hamRecall": 0.9948293691830403,
+        "hamSupport": 967,
+        "spamRecall": 0.3448275862068966,
+        "spamSupport": 87,
+        "smishingRecall": 0.9528301886792453,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.696551724137931,
+        "macroF1": 0.7604268376739118,
+        "hamAsSmishing": 0.004136504653567736,
+        "hamAsAlert": 0.005170630816959669
+      },
+      "valSmishingRecall": 0.9622641509433962,
+      "spamAsHam": 17,
+      "spamAsSmishing": 40,
+      "smishingAsSpam": 5,
+      "nus9000": {
+        "asSmishing": 0.005333333333333333,
+        "asSpam": 0.00044444444444444447,
+        "asAlert": 0.0057777777777777775,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.9528301886792453
+    },
+    {
+      "id": "linear_svm",
+      "title": "Word counts + linear SVM",
+      "threshold": {
+        "smishing": 0.16,
+        "spam": 0.5750000000000001
+      },
+      "test": {
+        "hamRecall": 0.9968976215098242,
+        "hamSupport": 967,
+        "spamRecall": 0.5172413793103449,
+        "spamSupport": 87,
+        "smishingRecall": 0.9339622641509434,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.7674418604651163,
+        "macroF1": 0.8255566581497775,
+        "hamAsSmishing": 0.002068252326783868,
+        "hamAsAlert": 0.0031023784901758012
+      },
+      "valSmishingRecall": 0.9433962264150944,
+      "nus9000": {
+        "asSmishing": 0.0038888888888888888,
+        "asSpam": 0.002,
+        "asAlert": 0.005888888888888889,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.9056603773584906
+    },
+    {
+      "id": "char_lr",
+      "title": "Character pieces 3–5 + logistic regression",
+      "threshold": {
+        "smishing": 0.28,
+        "spam": 0.45000000000000007
+      },
+      "test": {
+        "hamRecall": 0.9948293691830403,
+        "hamSupport": 967,
+        "spamRecall": 0.7011494252873564,
+        "spamSupport": 87,
+        "smishingRecall": 0.9056603773584906,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.8571428571428571,
+        "macroF1": 0.880865925948228,
+        "hamAsSmishing": 0.004136504653567736,
+        "hamAsAlert": 0.005170630816959669
+      },
+      "valSmishingRecall": 0.8679245283018868,
+      "nus9000": {
+        "asSmishing": 0.004555555555555556,
+        "asSpam": 0.005111111111111111,
+        "asAlert": 0.009666666666666667,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.7830188679245284
+    },
+    {
+      "id": "word_char_lr",
+      "title": "Word counts and character pieces stacked + logistic regression",
+      "threshold": {
+        "smishing": 0.16,
+        "spam": 0.45000000000000007
+      },
+      "test": {
+        "hamRecall": 0.9906928645294726,
+        "hamSupport": 967,
+        "spamRecall": 0.5747126436781609,
+        "spamSupport": 87,
+        "smishingRecall": 0.9245283018867925,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.7313432835820896,
+        "macroF1": 0.8307636793484848,
+        "hamAsSmishing": 0.008273009307135471,
+        "hamAsAlert": 0.009307135470527405
+      },
+      "valSmishingRecall": 0.9150943396226415,
+      "nus9000": {
+        "asSmishing": 0.008,
+        "asSpam": 0.001888888888888889,
+        "asAlert": 0.009888888888888888,
+        "n": 9000
+      }
+    },
+    {
+      "id": "avg_word_char",
+      "title": "Average of the word and character logistic regressions",
+      "threshold": {
+        "smishing": 0.2,
+        "spam": 0.42500000000000004
+      },
+      "test": {
+        "hamRecall": 0.9896587383660806,
+        "hamSupport": 967,
+        "spamRecall": 0.5747126436781609,
+        "spamSupport": 87,
+        "smishingRecall": 0.9245283018867925,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.725925925925926,
+        "macroF1": 0.8294600780791894,
+        "hamAsSmishing": 0.009307135470527405,
+        "hamAsAlert": 0.010341261633919338
+      },
+      "valSmishingRecall": 0.9245283018867925,
+      "nus9000": {
+        "asSmishing": 0.009222222222222222,
+        "asSpam": 0.0022222222222222222,
+        "asAlert": 0.011444444444444445,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.839622641509434
+    },
+    {
+      "id": "decision_tree",
+      "title": "Word counts + decision tree",
+      "family": "tree",
+      "threshold": {
+        "smishing": 0.44,
+        "spam": 0.9
+      },
+      "test": {
+        "hamRecall": 0.9793174767321613,
+        "hamSupport": 967,
+        "spamRecall": 0.6896551724137931,
+        "spamSupport": 87,
+        "smishingRecall": 0.8584905660377359,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.8584905660377359,
+        "macroF1": 0.8379983398891966,
+        "hamAsSmishing": 0.0031023784901758012,
+        "hamAsAlert": 0.020682523267838676
+      },
+      "valSmishingRecall": 0.8207547169811321,
+      "nus9000": {
+        "asSmishing": 0.0036666666666666666,
+        "asSpam": 0.015666666666666666,
+        "asAlert": 0.019333333333333334,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.8584905660377359
+    },
+    {
+      "id": "random_forest",
+      "title": "Word counts + random forest",
+      "spamAsHam": 16,
+      "spamAsSmishing": 44,
+      "smishingAsSpam": 5,
+      "hamAsSmishingCount": 12,
+      "family": "tree",
+      "threshold": {
+        "smishing": 0.18,
+        "spam": 0.525
+      },
+      "test": {
+        "hamRecall": 0.9875904860392968,
+        "hamSupport": 967,
+        "spamRecall": 0.3103448275862069,
+        "spamSupport": 87,
+        "smishingRecall": 0.9528301886792453,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.643312101910828,
+        "macroF1": 0.7357981548966728,
+        "hamAsSmishing": 0.012409513960703205,
+        "hamAsAlert": 0.012409513960703205
+      },
+      "valSmishingRecall": 0.9716981132075472,
+      "nus9000": {
+        "asSmishing": 0.00788888888888889,
+        "asSpam": 0.0,
+        "asAlert": 0.00788888888888889,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.9528301886792453
+    },
+    {
+      "id": "extra_trees",
+      "title": "Word counts + extra trees",
+      "family": "tree",
+      "threshold": {
+        "smishing": 0.2,
+        "spam": 0.42500000000000004
+      },
+      "test": {
+        "hamRecall": 0.9886246122026887,
+        "hamSupport": 967,
+        "spamRecall": 0.4827586206896552,
+        "spamSupport": 87,
+        "smishingRecall": 0.9433962264150944,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.704225352112676,
+        "macroF1": 0.8039006591706265,
+        "hamAsSmishing": 0.010341261633919338,
+        "hamAsAlert": 0.011375387797311272
+      },
+      "valSmishingRecall": 0.9245283018867925,
+      "nus9000": {
+        "asSmishing": 0.005666666666666667,
+        "asSpam": 0.0005555555555555556,
+        "asAlert": 0.006222222222222222,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.9433962264150944
+    },
+    {
+      "id": "hist_gbdt",
+      "title": "Word counts + gradient boosting",
+      "family": "tree",
+      "threshold": {
+        "smishing": 0.1,
+        "spam": 0.9
+      },
+      "test": {
+        "hamRecall": 0.9979317476732161,
+        "hamSupport": 967,
+        "spamRecall": 0.6896551724137931,
+        "spamSupport": 87,
+        "smishingRecall": 0.8962264150943396,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.8715596330275229,
+        "macroF1": 0.876738639177043,
+        "hamAsSmishing": 0.0,
+        "hamAsAlert": 0.002068252326783868
+      },
+      "valSmishingRecall": 0.8584905660377359,
+      "nus9000": {
+        "asSmishing": 0.0035555555555555557,
+        "asSpam": 0.004222222222222222,
+        "asAlert": 0.0077777777777777776,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.8962264150943396
+    },
+    {
+      "id": "knn_cosine",
+      "title": "Word counts + cosine neighbors",
+      "family": "neighbor",
+      "threshold": {
+        "smishing": 0.26,
+        "spam": 0.45000000000000007
+      },
+      "test": {
+        "hamRecall": 0.9958634953464323,
+        "hamSupport": 967,
+        "spamRecall": 0.5172413793103449,
+        "spamSupport": 87,
+        "smishingRecall": 0.9339622641509434,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.853448275862069,
+        "macroF1": 0.845102657973678,
+        "hamAsSmishing": 0.004136504653567736,
+        "hamAsAlert": 0.004136504653567736
+      },
+      "valSmishingRecall": 0.9150943396226415,
+      "nus9000": {
+        "asSmishing": 0.0067777777777777775,
+        "asSpam": 0.0005555555555555556,
+        "asAlert": 0.007333333333333333,
+        "n": 9000
+      },
+      "disguisedSmishingRecall": 0.9339622641509434
+    }
+  ],
+  "deobfuscation": {
+    "cleanTestMessagesChanged": 18,
+    "nusMessagesChanged": 65,
+    "cleanProbabilitiesUnchanged": false,
+    "cleanDecisionsUnchanged": true,
+    "nusDecisionsUnchanged": true,
+    "disguisedSmishingRecall": 0.8584905660377359,
+    "restoredSmishingRecall": 0.9339622641509434,
+    "nTestSmishing": 106
+  }
+}

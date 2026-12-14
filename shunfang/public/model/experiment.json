@@ -1,0 +1,405 @@
+{
+  "shipped": "tfidf",
+  "selectionNote": "Chosen by validation scam recall, with scam false alarms on the threshold-tuning messages kept under 1%. The test set was not used to pick it.",
+  "split": {
+    "train": 3477,
+    "val": 1160,
+    "test": 1160,
+    "testSupport": {
+      "ham": 967,
+      "spam": 87,
+      "smishing": 106
+    },
+    "labeledCounts": {
+      "ham": 4834,
+      "spam": 435,
+      "smishing": 528
+    },
+    "nusEnglishPool": 40143,
+    "nusCalib": 2000,
+    "nusTest": 9000,
+    "goEmotionsComments": 58009,
+    "strictGroups": 27
+  },
+  "models": [
+    {
+      "id": "tfidf",
+      "title": "Word counts",
+      "threshold": {
+        "smishing": 0.22000000000000003,
+        "spam": 0.4
+      },
+      "val": {
+        "hamRecall": 0.984488107549121,
+        "hamSupport": 967,
+        "spamRecall": 0.6666666666666666,
+        "spamSupport": 87,
+        "smishingRecall": 0.9339622641509434,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.7226277372262774,
+        "macroF1": 0.8556878728808553,
+        "hamAsSmishing": 0.015511892450879007,
+        "hamAsAlert": 0.015511892450879007,
+        "calibSmishingFpr": 0.007
+      },
+      "test": {
+        "hamRecall": 0.9937952430196484,
+        "hamSupport": 967,
+        "spamRecall": 0.6551724137931034,
+        "spamSupport": 87,
+        "smishingRecall": 0.9339622641509434,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.792,
+        "macroF1": 0.8664663077414755,
+        "hamAsSmishing": 0.005170630816959669,
+        "hamAsAlert": 0.0062047569803516025
+      },
+      "testArgmaxMacroF1": 0.9019355448140085,
+      "nus9000": {
+        "asSmishing": 0.007,
+        "asSpam": 0.005,
+        "asAlert": 0.012,
+        "n": 9000
+      }
+    },
+    {
+      "id": "tfidf_strict",
+      "title": "Word counts + expressed emotion",
+      "threshold": {
+        "smishing": 0.36000000000000004,
+        "spam": 0.475
+      },
+      "val": {
+        "hamRecall": 0.9979317476732161,
+        "hamSupport": 967,
+        "spamRecall": 0.735632183908046,
+        "spamSupport": 87,
+        "smishingRecall": 0.9056603773584906,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.8648648648648649,
+        "macroF1": 0.888304687057495,
+        "hamAsSmishing": 0.0,
+        "hamAsAlert": 0.002068252326783868,
+        "calibSmishingFpr": 0.004
+      },
+      "test": {
+        "hamRecall": 0.9886246122026887,
+        "hamSupport": 967,
+        "spamRecall": 0.7701149425287356,
+        "spamSupport": 87,
+        "smishingRecall": 0.8867924528301887,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.8545454545454545,
+        "macroF1": 0.8837944912482777,
+        "hamAsSmishing": 0.008273009307135471,
+        "hamAsAlert": 0.011375387797311272
+      },
+      "testArgmaxMacroF1": 0.8990892162307161,
+      "nus9000": {
+        "asSmishing": 0.004666666666666667,
+        "asSpam": 0.006333333333333333,
+        "asAlert": 0.011,
+        "n": 9000
+      }
+    },
+    {
+      "id": "tfidf_induced",
+      "title": "Word counts + induced cues",
+      "threshold": {
+        "smishing": 0.18,
+        "spam": 0.45000000000000007
+      },
+      "val": {
+        "hamRecall": 0.9793174767321613,
+        "hamSupport": 967,
+        "spamRecall": 0.6781609195402298,
+        "spamSupport": 87,
+        "smishingRecall": 0.9339622641509434,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.6971830985915493,
+        "macroF1": 0.8522004360960747,
+        "hamAsSmishing": 0.020682523267838676,
+        "hamAsAlert": 0.020682523267838676,
+        "calibSmishingFpr": 0.008
+      },
+      "test": {
+        "hamRecall": 0.9824198552223371,
+        "hamSupport": 967,
+        "spamRecall": 0.632183908045977,
+        "spamSupport": 87,
+        "smishingRecall": 0.9245283018867925,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.7101449275362319,
+        "macroF1": 0.8395894989098768,
+        "hamAsSmishing": 0.016546018614270942,
+        "hamAsAlert": 0.017580144777662874
+      },
+      "testArgmaxMacroF1": 0.9119008904692688,
+      "nus9000": {
+        "asSmishing": 0.008666666666666666,
+        "asSpam": 0.004888888888888889,
+        "asAlert": 0.013555555555555555,
+        "n": 9000
+      }
+    },
+    {
+      "id": "lexicon",
+      "title": "Emotion and induced cues only",
+      "threshold": {
+        "smishing": 0.58,
+        "spam": 0.7000000000000001
+      },
+      "val": {
+        "hamRecall": 0.9803516028955532,
+        "hamSupport": 967,
+        "spamRecall": 0.08045977011494253,
+        "spamSupport": 87,
+        "smishingRecall": 0.5660377358490566,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.8450704225352113,
+        "macroF1": 0.5795199536659252,
+        "hamAsSmishing": 0.008273009307135471,
+        "hamAsAlert": 0.01964839710444674,
+        "calibSmishingFpr": 0.0065
+      },
+      "test": {
+        "hamRecall": 0.9689762150982419,
+        "hamSupport": 967,
+        "spamRecall": 0.022988505747126436,
+        "spamSupport": 87,
+        "smishingRecall": 0.5660377358490566,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.7317073170731707,
+        "macroF1": 0.5335801707710823,
+        "hamAsSmishing": 0.01861427094105481,
+        "hamAsAlert": 0.031023784901758014
+      },
+      "testArgmaxMacroF1": 0.5208270736069985,
+      "nus9000": {
+        "asSmishing": 0.0071111111111111115,
+        "asSpam": 0.01,
+        "asAlert": 0.01711111111111111,
+        "n": 9000
+      }
+    }
+  ],
+  "confusion": {
+    "labels": [
+      "ham",
+      "spam",
+      "smishing"
+    ],
+    "matrix": [
+      [
+        961,
+        1,
+        5
+      ],
+      [
+        9,
+        57,
+        21
+      ],
+      [
+        0,
+        7,
+        99
+      ]
+    ],
+    "model": "tfidf"
+  },
+  "correlations": [
+    {
+      "name": "desire",
+      "zh": "Reward",
+      "family": "induced",
+      "r": 0.5269,
+      "trainMessagesWithHit": 108
+    },
+    {
+      "name": "urgency",
+      "zh": "Urgency",
+      "family": "induced",
+      "r": 0.3907,
+      "trainMessagesWithHit": 91
+    },
+    {
+      "name": "fear_threat",
+      "zh": "Fear",
+      "family": "induced",
+      "r": 0.1831,
+      "trainMessagesWithHit": 15
+    },
+    {
+      "name": "gratitude",
+      "zh": "Gratitude",
+      "family": "strict",
+      "r": 0.1736,
+      "trainMessagesWithHit": 247
+    },
+    {
+      "name": "authority",
+      "zh": "Authority",
+      "family": "induced",
+      "r": 0.1662,
+      "trainMessagesWithHit": 32
+    },
+    {
+      "name": "pride",
+      "zh": "Pride",
+      "family": "strict",
+      "r": 0.1079,
+      "trainMessagesWithHit": 315
+    },
+    {
+      "name": "caring",
+      "zh": "Caring",
+      "family": "strict",
+      "r": 0.0996,
+      "trainMessagesWithHit": 174
+    },
+    {
+      "name": "love",
+      "zh": "Love",
+      "family": "strict",
+      "r": -0.0673,
+      "trainMessagesWithHit": 178
+    },
+    {
+      "name": "embarrassment",
+      "zh": "Embarrassment",
+      "family": "strict",
+      "r": -0.0664,
+      "trainMessagesWithHit": 188
+    },
+    {
+      "name": "sadness",
+      "zh": "Sadness",
+      "family": "strict",
+      "r": -0.0536,
+      "trainMessagesWithHit": 171
+    },
+    {
+      "name": "desire",
+      "zh": "Desire",
+      "family": "strict",
+      "r": 0.052,
+      "trainMessagesWithHit": 430
+    },
+    {
+      "name": "amusement",
+      "zh": "Amusement",
+      "family": "strict",
+      "r": -0.0471,
+      "trainMessagesWithHit": 97
+    },
+    {
+      "name": "nervousness",
+      "zh": "Nervousness",
+      "family": "strict",
+      "r": -0.043,
+      "trainMessagesWithHit": 64
+    },
+    {
+      "name": "disapproval",
+      "zh": "Disapproval",
+      "family": "strict",
+      "r": -0.041,
+      "trainMessagesWithHit": 59
+    },
+    {
+      "name": "confusion",
+      "zh": "Confusion",
+      "family": "strict",
+      "r": -0.0392,
+      "trainMessagesWithHit": 182
+    },
+    {
+      "name": "excitement",
+      "zh": "Excitement",
+      "family": "strict",
+      "r": 0.0388,
+      "trainMessagesWithHit": 206
+    },
+    {
+      "name": "surprise",
+      "zh": "Surprise",
+      "family": "strict",
+      "r": 0.0351,
+      "trainMessagesWithHit": 94
+    },
+    {
+      "name": "disappointment",
+      "zh": "Disappointment",
+      "family": "strict",
+      "r": -0.0348,
+      "trainMessagesWithHit": 109
+    }
+  ],
+  "rules": {
+    "testSmishingRecall": 0.07547169811320754,
+    "testHamFpr": 0.0,
+    "nusEnglishFpr": 0.00011111111111111112,
+    "nusChineseFpr": 0.0005,
+    "nNusEnglish": 9000,
+    "nNusChinese": 8000,
+    "nTestSmishing": 106,
+    "nTestHam": 967
+  },
+  "topTokens": [
+    {
+      "token": "your",
+      "weight": 4.406
+    },
+    {
+      "token": "call num",
+      "weight": 4.2782
+    },
+    {
+      "token": "claim",
+      "weight": 3.9307
+    },
+    {
+      "token": "call",
+      "weight": 3.6945
+    },
+    {
+      "token": "customer",
+      "weight": 3.2645
+    },
+    {
+      "token": "reply",
+      "weight": 3.2089
+    },
+    {
+      "token": "num now",
+      "weight": 2.9622
+    },
+    {
+      "token": "contact",
+      "weight": 2.9363
+    },
+    {
+      "token": "free",
+      "weight": 2.8765
+    },
+    {
+      "token": "mobile",
+      "weight": 2.828
+    },
+    {
+      "token": "prize",
+      "weight": 2.8253
+    },
+    {
+      "token": "has",
+      "weight": 2.6197
+    }
+  ],
+  "data": {
+    "labeled": "Mishra, S., & Soni, D. (2022). SMS Phishing Dataset for Machine Learning and Pattern Recognition. Mendeley Data, V1. doi:10.17632/f45bkkt8pr.1",
+    "balancedUnavailable": "Munoz & Islam (2025) balanced 3,397×3 file (doi:10.17632/vmg875v4xs.1) returned HTTP 403. That file is an LLM expansion of Mishra & Soni, so the upstream labeled corpus is what was trained.",
+    "normal": "Chen, T., & Kan, M.-Y. (2013). Creating a live, public short message service corpus: The NUS SMS Corpus. Language Resources and Evaluation, 47(2), 299–355. English test slice filtered to drop links and obvious promo words, then de-duplicated against UCI SMS Spam Collection and Mishra.",
+    "emotions": "Demszky, D., et al. (2020). GoEmotions: A dataset of fine-grained emotions. ACL. Lexicon is PMI on the public full rater files, not a fine-tuned transformer."
+  }
+}

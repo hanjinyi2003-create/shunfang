@@ -1,0 +1,22 @@
+# 依赖与构建产物
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.trae/
+
+# 日志与环境变量
+*.log
+.env*

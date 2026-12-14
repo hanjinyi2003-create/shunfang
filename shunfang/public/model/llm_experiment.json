@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "params": "1.5B",
+  "method": "Zero-shot. The next-token probability of A, B or C is the class score. A is ham, B is spam, C is smishing.",
+  "testSupport": {
+    "ham": 967,
+    "spam": 87,
+    "smishing": 106
+  },
+  "argmax": {
+    "test": {
+      "hamRecall": 0.4332988624612203,
+      "hamSupport": 967,
+      "spamRecall": 1.0,
+      "spamSupport": 87,
+      "smishingRecall": 0.0,
+      "smishingSupport": 106,
+      "smishingPrecision": 0.0,
+      "macroF1": 0.2716118133736943,
+      "hamAsSmishing": 0.001034126163391934,
+      "hamAsAlert": 0.5667011375387797
+    },
+    "valSmishingRecall": 0.018867924528301886,
+    "nus9000": {
+      "asSmishing": 0.0011111111111111111,
+      "asSpam": 0.5574444444444444,
+      "asAlert": 0.5585555555555556,
+      "n": 9000
+    }
+  },
+  "thresholded": {
+    "threshold": {
+      "smishing": 0.18,
+      "spam": 0.5
+    },
+    "test": {
+      "hamRecall": 0.4332988624612203,
+      "hamSupport": 967,
+      "spamRecall": 0.9885057471264368,
+      "spamSupport": 87,
+      "smishingRecall": 0.0,
+      "smishingSupport": 106,
+      "smishingPrecision": 0.0,
+      "macroF1": 0.27097318372403945,
+      "hamAsSmishing": 0.002068252326783868,
+      "hamAsAlert": 0.5667011375387797
+    },
+    "valSmishingRecall": 0.05660377358490566,
+    "calibSmishingFpr": 0.0035,
+    "nus9000": {
+      "asSmishing": 0.004333333333333333,
+      "asSpam": 0.5542222222222222,
+      "asAlert": 0.5585555555555556,
+      "n": 9000
+    }
+  }
+}

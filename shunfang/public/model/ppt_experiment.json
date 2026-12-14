@@ -1,0 +1,128 @@
+{
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "traits": [
+    "urgency",
+    "fear_threat",
+    "desire"
+  ],
+  "method": "Lexicon scores for urgency, fear-by-threat and desire are scaled to 0–1 and concatenated onto a 384-d sentence embedding. Shahriar et al. used hand labels and a trait model’s softmax instead of a lexicon.",
+  "models": [
+    {
+      "id": "embed_lr",
+      "title": "Sentence vector + logistic regression",
+      "threshold": {
+        "smishing": 0.12,
+        "spam": 0.8250000000000001
+      },
+      "test": {
+        "hamRecall": 0.9772492244053774,
+        "hamSupport": 967,
+        "spamRecall": 0.6436781609195402,
+        "spamSupport": 87,
+        "smishingRecall": 0.9150943396226415,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.7578125,
+        "macroF1": 0.838087171492308,
+        "hamAsSmishing": 0.015511892450879007,
+        "hamAsAlert": 0.022750775594622543
+      },
+      "testArgmaxMacroF1": 0.8549010371930214,
+      "nus9000": {
+        "asSmishing": 0.009111111111111111,
+        "asSpam": 0.02033333333333333,
+        "asAlert": 0.029444444444444443,
+        "n": 9000
+      },
+      "valSmishingRecall": 0.8962264150943396
+    },
+    {
+      "id": "embed_mlp",
+      "title": "Sentence vector + one fully connected layer",
+      "threshold": {
+        "smishing": 0.36000000000000004,
+        "spam": 0.65
+      },
+      "test": {
+        "hamRecall": 0.9731127197518097,
+        "hamSupport": 967,
+        "spamRecall": 0.6666666666666666,
+        "spamSupport": 87,
+        "smishingRecall": 0.8962264150943396,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.76,
+        "macroF1": 0.8397162652529783,
+        "hamAsSmishing": 0.01964839710444674,
+        "hamAsAlert": 0.02688728024819028
+      },
+      "testArgmaxMacroF1": 0.8611538771865321,
+      "nus9000": {
+        "asSmishing": 0.011777777777777778,
+        "asSpam": 0.01711111111111111,
+        "asAlert": 0.028888888888888888,
+        "n": 9000
+      },
+      "valSmishingRecall": 0.9150943396226415
+    },
+    {
+      "id": "embed_ppt_lr",
+      "title": "Sentence vector plus three trait scores + logistic regression",
+      "threshold": {
+        "smishing": 0.08,
+        "spam": 0.8500000000000001
+      },
+      "test": {
+        "hamRecall": 0.9782833505687694,
+        "hamSupport": 967,
+        "spamRecall": 0.632183908045977,
+        "spamSupport": 87,
+        "smishingRecall": 0.9245283018867925,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.7480916030534351,
+        "macroF1": 0.8393364798646656,
+        "hamAsSmishing": 0.016546018614270942,
+        "hamAsAlert": 0.02171664943123061
+      },
+      "testArgmaxMacroF1": 0.8553257023680011,
+      "nus9000": {
+        "asSmishing": 0.011111111111111112,
+        "asSpam": 0.01888888888888889,
+        "asAlert": 0.03,
+        "n": 9000
+      },
+      "valSmishingRecall": 0.9150943396226415
+    },
+    {
+      "id": "embed_ppt_mlp",
+      "title": "Sentence vector plus three trait scores + one fully connected layer",
+      "threshold": {
+        "smishing": 0.52,
+        "spam": 0.7000000000000001
+      },
+      "test": {
+        "hamRecall": 0.9803516028955532,
+        "hamSupport": 967,
+        "spamRecall": 0.6206896551724138,
+        "spamSupport": 87,
+        "smishingRecall": 0.8867924528301887,
+        "smishingSupport": 106,
+        "smishingPrecision": 0.8392857142857143,
+        "macroF1": 0.8404127556245649,
+        "hamAsSmishing": 0.012409513960703205,
+        "hamAsAlert": 0.01964839710444674
+      },
+      "testArgmaxMacroF1": 0.840657640587001,
+      "nus9000": {
+        "asSmishing": 0.009,
+        "asSpam": 0.01711111111111111,
+        "asAlert": 0.026111111111111113,
+        "n": 9000
+      },
+      "valSmishingRecall": 0.8773584905660378
+    }
+  ],
+  "testSupport": {
+    "ham": 967,
+    "spam": 87,
+    "smishing": 106
+  }
+}
