@@ -1,0 +1,18 @@
+<!--
+  合并到原 APK 的 AndroidManifest.xml 时，在 <application> 内追加以下节点。
+  与原版的服务并存，互不覆盖。
+-->
+<service
+    android:name="com.shunfang.qrguard.QrGuardService"
+    android:exported="true"
+    android:label="瞬防二维码遮挡"
+    android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+
+    <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+    </intent-filter>
+
+    <meta-data
+        android:name="android.accessibilityservice"
+        android:resource="@xml/qr_service" />
+</service>

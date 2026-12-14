@@ -1,0 +1,27 @@
+# 签名与构建产物
+*.keystore
+*.jks
+*.p12
+keystore.properties
+signing.properties
+
+# 构建中间产物
+build/
+out/
+proj/
+fw/
+*.idsig
+*.apk.idsig
+*.unaligned.apk
+*.unsigned.apk
+
+# 本地环境
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
+
+# 大体积工具链（请按 docs/BUILD.md 自行下载）
+toolchain/
+dl/

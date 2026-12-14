@@ -1,0 +1,2 @@
+# 安装包位于仓库根目录：shunfang-1.5.1-qr4s.apk
+ebaa01b2bbb9fe283ffe657c40bb29741dc021f22d6d60cf1387d99131ff152c  shunfang-1.5.1-qr4s.apk

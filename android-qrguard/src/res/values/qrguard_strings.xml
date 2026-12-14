@@ -1,0 +1,3 @@
+<resources>
+    <string name="service_description">识别浏览器页面中的二维码并遮挡，防止误扫。不会读取或上传任何内容。</string>
+</resources>

@@ -8,6 +8,8 @@
 
 为确认上述选择，本文在同一数据划分上比较了 22 个模型，涵盖 13 个分类器、3 种情绪特征设置、4 种句向量模型、Qwen2.5-1.5B-Instruct 零样本判别与 DistilBERT 微调。结果表明：加入情绪特征可提升宏平均 F1，但会降低诈骗召回；随机森林与线性 SGD 在测试集上多命中 2 条诈骗短信，代价是宏平均 F1 分别降至 73.6% 与 76.0%；DistilBERT 命中 98 条，仍低于词频模型；Qwen2.5-1.5B 零样本在同等误报约束下未命中任何一条测试诈骗短信。基于「少漏一条诈骗」优先于「平均指标更高」的取舍，系统最终保留词频加逻辑回归方案。
 
+除网页版本外，本文另提供一个 Android 客户端（1.5.1-qr4s）。它在保留原版告警与回复阻断功能的基础上，新增浏览器页面的二维码识别与遮挡，用于在系统层面阻止「扫码」这一动作（见第 7 节）。
+
 ## 1 研究背景与问题界定
 
 短信与即时通信中的诈骗通常不依赖技术漏洞，而是通过话术引导受害者自行完成高风险操作：扫描来源不明的二维码、把收到的验证码转发给对方、或向指定账户转账。此类攻击的识别难点有三。其一，文本本身往往不含明显违禁词，而是以快递、账户异常、中奖等日常事由出现。其二，同一诈骗剧本会不断改写措辞与链接，基于固定黑名单的方法容易失效。其三，若把消息上传至云端模型判别，用户需先交出隐私内容，这与防诈骗的初衷相冲突。
@@ -27,6 +29,8 @@
 | Notes（实验对照） | 呈现模型比较、数据说明与消融结果 | 读取随包发布的实验 JSON |
 
 界面沿用原始英文演示稿的文案与版式，页面标签为 Read、Guard、Shield、Link、Notes。Read 与 Link 的判定均在浏览器内完成，模型文件随页面一同加载。
+
+网页版本运行于浏览器，无法阻止用户在系统浏览器中扫描二维码。为此，Android 客户端把同类干预下沉到系统层：以无障碍服务监视浏览器页面，识别其中的二维码并用覆盖层遮挡，使受害者无法完成扫码动作。其实现与限制见第 7 节。
 
 ### 2.1 链接判断为何单独成页
 
@@ -140,19 +144,43 @@ npm run dev
 
 对外入口函数为 `judgeUrl`（网址判别）、`checkMessage`（消息判别）与 `findSecretInReply`（敏感信息检出）。
 
-## 7 数据可得性、许可与伦理
+## 7 Android 客户端与二维码遮挡模块
+
+Android 客户端为单包发布，包名 `com.shunfang.app`，版本 1.5.1（versionCode 9），minSdk 24、targetSdk 36。它在原版功能之上合并了一个独立的二维码识别与遮挡模块（包名 `com.shunfang.qrguard`）。原版功能包括诈骗与钓鱼页面的告警、以及诈骗短信回复框的数字输入阻断；新增模块负责识别浏览器页面中的二维码并将其遮住。二维码模块依赖 `AccessibilityService.takeScreenshot`，需要 Android 11（API 30）及以上；低于该版本时其余功能正常，仅该模块不生效。
+
+### 7.1 处理流程
+
+模块以独立无障碍服务运行，仅在浏览器类应用处于前台时工作。每一轮处理依次为：截屏；将图像缩放至 900 px 宽并转为灰度；交由 ZXing 解码；若整屏命中不足 2 个二维码，再以 2×3 分块补扫，以缓解一屏多码时的互相干扰；由解码结果中的三个定位点反算屏幕矩形并向外扩张 42%；最后以 `TYPE_ACCESSIBILITY_OVERLAY` 覆盖黑色块，并拦截该区域的触摸。
+
+关键参数为：扫描间隔 1,000 ms，命中后遮挡保持 3,000 ms，即每 4 秒完成一次「显示—清空」循环；单屏最多遮挡 12 块。服务跳过自身包名，因此不会干扰原版的告警页与短信页面。
+
+### 7.2 隐私与边界
+
+模块不申请 `INTERNET` 权限，自身不具备任何网络能力；截图只存在于内存，解码完成后立即回收，不写入存储。这一设定与网页版本一致：判断与处理均不离开设备。
+
+已知限制有四项。其一，遮挡块会被截入下一帧，因此识别、遮挡、清空呈周期性闪烁，这是该方案的固有代价。其二，开启 `FLAG_SECURE` 的浏览器页面截图为空，无法识别。其三，只识别 QR Code，不识别条形码。其四，服务以包名关键字判定浏览器，目前覆盖 chrome、firefox、edge、samsung、quark、mqqbrowser 等，其他浏览器需在源码的 `BROWSER_HINTS` 中追加。
+
+### 7.3 源码与安装包
+
+模块源码、服务声明片段与构建文档位于 `android-qrguard/`：`src/` 为两个 Java 类与两个资源文件，`manifest/service-snippet.xml` 为合并进原包的服务声明，`tools/TestDetect.java` 为检测管线的回归测试，`docs/BUILD.md` 记录工具版本、编译与合并步骤及踩坑，`docs/PUBLISH.md` 说明发布时哪些文件应进入仓库、哪些只作为 Release 附件。
+
+安装包为仓库根目录的 `shunfang-1.5.1-qr4s.apk`（31,433,531 字节），SHA-256 为 `ebaa01b2bbb9fe283ffe657c40bb29741dc021f22d6d60cf1387d99131ff152c`。仓库只保留这一份副本，模块目录内不再重复存放。安装后需在「设置 → 无障碍」中同时开启「瞬防二维码遮挡」与原版的页面遮挡服务。
+
+构建还原需要 JDK 17、ECJ、R8/D8、aapt2、android.jar（API 35）、ZXing core 3.5.3、apktool 与 uber-apk-signer，具体版本与命令见 `android-qrguard/docs/BUILD.md`。模块的变更记录见同目录的 `CHANGELOG.md` 与 `RELEASE_NOTES.md`。
+
+## 8 数据可得性、许可与伦理
 
 标注短信与日常短信均来自公开语料，其许可由原始发布方决定，本仓库不重新分发训练文本，仅提供导出的模型文件与实验记录。清空原始语料后，`npm install && npm run dev` 仍可完整复现页面的全部判断。
 
 系统默认不联网：消息文本、网址与判定结果均留在本地。这一设计既是隐私考虑，也限制了能力边界——页面不查询域名注册信息，也不做页面内容分析，因此无法识别「域名较新」或「网页仿冒登录框」这类需要外部信息的诈骗。
 
-## 8 局限与后续工作
+## 9 局限与后续工作
 
 其一，词频模型以英文语料训练，中文场景主要依赖 Guard 的规则，覆盖范围有限。其二，Guard 的召回仅 7.5%，其定位是降低而非消除风险。其三，网址模型只使用字符串特征，对同形字、Unicode 混写与短链跳转的识别仍依赖规则。其四，系统给出的是单条消息的风险提示，不构成法律或金融建议。
 
 后续工作包括：扩充中文标注数据并评估跨语言迁移；把网址模型扩展到同形字与国际化域名；在不牺牲召回的前提下压缩模型体积，以便在移动端离线运行（仓库附带 Android 安装包供演示）。
 
-## 9 参考文献
+## 10 参考文献
 
 1. Mishra, S., Soni, D. (2022). SMS Phishing Dataset for Machine Learning and Pattern Recognition. Mendeley Data, doi:10.17632/f45bkkt8pr.1.
 2. Almeida, T., Hidalgo, J., Yamakami, A. (2011). Contributions to the Study of SMS Spam Filtering. UCI Machine Learning Repository, doi:10.24432/C5CC84.
@@ -165,10 +193,12 @@ npm run dev
 9. Sanh, V., et al. (2019). DistilBERT, a Distilled Version of BERT. arXiv:1910.01108.
 10. Qwen Team (2024). Qwen2.5 Technical Report. arXiv:2412.15115.
 
-## 10 文档与材料
+## 11 文档与材料
 
 - [README-userguide.md](README-userguide.md)：完整使用说明（英文）
+- [android-qrguard/README.md](android-qrguard/README.md)：Android 客户端与二维码遮挡模块说明
+- [android-qrguard/docs/BUILD.md](android-qrguard/docs/BUILD.md)：该模块的构建步骤、工具版本与问题记录
 - `瞬防实验总结.docx`：研究目的、数据、模型与结果的中文总结
 - `Shunfang_Submission_Report_DeAI_Final(1).docx`：课程提交报告
 - `Shunfang_Final_Presentation_v5(1).pptx`：演示文稿
-- `shunfang-1.5.1-qr4s.apk`：Android 演示安装包
+- `shunfang-1.5.1-qr4s.apk`：Android 客户端，31,433,531 字节，SHA-256 见 `android-qrguard/SHA256SUMS.txt`
